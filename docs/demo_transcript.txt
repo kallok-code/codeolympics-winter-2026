@@ -1,0 +1,22 @@
+$ python3 glacier.py -r vault init
+initialised repository at C:\Users\inves\AppData\Local\Temp\gdemo2\vault
+$ python3 glacier.py -r vault snap project -m "initial import"
+snapshot 20261219-123217-707572: 3 files, 2 new, 0 skipped
+$ python3 glacier.py -r vault snap project -m "add winter line"
+snapshot 20261219-123218-88b2ad: 3 files, 2 new, 0 skipped
+$ python3 glacier.py -r vault list
+20261219-123217-707572    3 files         40 B  initial import
+20261219-123218-88b2ad    3 files         62 B  add winter line
+$ python3 glacier.py -r vault diff 20261219-123217-70 20261219-123218-88
+~ README.txt
+~ src/app.py
+$ python3 glacier.py -r vault restore 20261219-123217-70 restore-here
+restored 3 entries from 20261219-123217-707572 into C:\Users\inves\AppData\Local\Temp\gdemo2\restore-here
+$ cat restore-here/README.txt
+hello glacier
+$ python3 glacier.py -r vault verify
+4 objects verified, 0 bad, 2 snapshots
+$ python3 glacier.py -r vault stats
+snapshots 2, logical 102 bytes
+stored    74 bytes in 4 objects
+dedupe    28 bytes saved (1.38x)
